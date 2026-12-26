@@ -3,6 +3,7 @@ import type ProgramUpdateCapturePlugin from "../main";
 
 export interface ProgramUpdateCaptureSettings {
   openaiApiKey: string;
+  useEmailCaptureKey: boolean;
   anthropicApiKey: string;
   programsFolderPath: string;
   showAnotherAfterSave: boolean;
@@ -13,6 +14,7 @@ export interface ProgramUpdateCaptureSettings {
 
 export const DEFAULT_SETTINGS: ProgramUpdateCaptureSettings = {
   openaiApiKey: "",
+  useEmailCaptureKey: true,
   anthropicApiKey: "",
   programsFolderPath: "02 Programs",
   showAnotherAfterSave: true,
@@ -71,7 +73,16 @@ export class ProgramUpdateCaptureSettingTab extends PluginSettingTab {
     containerEl.createEl("h3", { text: "Voice transcription & AI copy-edit" });
 
     new Setting(containerEl)
-      .setName("OpenAI API key")
+      .setName("Use Email Capture OpenAI key")
+      .setDesc("Use the saved Email Capture key on this device for Record and Talk to capture. If unavailable, use this plugin’s key or Objective Manager’s existing key.")
+      .addToggle(t => t.setValue(this.plugin.settings.useEmailCaptureKey !== false)
+        .onChange(async value => {
+          this.plugin.settings.useEmailCaptureKey = value;
+          await this.plugin.saveSettings();
+        }));
+
+    new Setting(containerEl)
+      .setName("OpenAI API key (local fallback)")
       .setDesc("Used by Whisper to transcribe voice captures. Stored locally in plugin data.")
       .addText((t) => {
         t.inputEl.type = "password";

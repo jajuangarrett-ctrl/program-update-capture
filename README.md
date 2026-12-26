@@ -7,3 +7,7 @@ Choose **Talk to capture** in the capture window. GPT-Live-1 fills visible field
 Uses the plugin's saved OpenAI key or the existing FJG Objective Manager key. No keys are copied into releases. Touch controls support mobile layouts; update through BRAT on phones that do not sync plugin files. Physical phone microphone/playback verification remains necessary.
 
 The shared implementation is maintained in obsidian-task-manager/apps/obsidian-plugin/src/capture-live and copied into each capture plugin's src/capture-live so each plugin works independently. Keep those copies synchronized when fixing the shared protocol or form tools.
+
+### Shared OpenAI credential
+
+Record and Talk to capture use Email Capture’s saved OpenAI key on the same device by default, without copying it into this plugin or requiring plugin-settings sync. Turn off **Use Email Capture OpenAI key** to use this plugin’s existing key instead. When the preferred key is unavailable, the existing local key and Objective Manager fallback remain supported. No key is exposed in capture UI or logs.

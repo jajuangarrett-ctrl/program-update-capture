@@ -92,7 +92,7 @@ export class CaptureModal extends Modal {
       fields: () => settingFields(contentEl, ["Program", "Update"]),
       ready: () => !this.closed && !this.busy && !this.recording,
       save: async () => !!(await this.save(false))
-    }, () => captureKey(this.app, this.plugin.settings.openaiApiKey));
+    }, () => captureKey(this.app, this.plugin.settings.openaiApiKey, this.plugin.settings.useEmailCaptureKey));
     setTimeout(() => this.textArea?.focus(), 0);
   }
 
@@ -100,7 +100,7 @@ export class CaptureModal extends Modal {
     if (this.busy || this.voice?.active || !this.recordButton) return;
 
     if (!this.recording) {
-      if (!this.plugin.settings.openaiApiKey) {
+      if (!(await captureKey(this.app, this.plugin.settings.openaiApiKey, this.plugin.settings.useEmailCaptureKey))) {
         new Notice("Add your OpenAI API key in plugin settings before recording.");
         return;
       }
@@ -125,7 +125,7 @@ export class CaptureModal extends Modal {
       const audio = await this.recorder!.stop();
       let transcript = await transcribeWhisper(
         audio,
-        this.plugin.settings.openaiApiKey
+        await captureKey(this.app, this.plugin.settings.openaiApiKey, this.plugin.settings.useEmailCaptureKey)
       );
 
       if (this.plugin.settings.anthropicApiKey && transcript) {

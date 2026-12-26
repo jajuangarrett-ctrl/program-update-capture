@@ -11,12 +11,7 @@ export function settingFields(root: HTMLElement, required: string[]=[]): Capture
     return input&&label?[inputField(label,label,input,required.includes(label))]:[];
   });
 }
-export async function captureKey(app: App, own=''): Promise<string> {
-  if(own.trim())return own;
-  const plugin=(app as any).plugins?.plugins?.['fjg-task-manager'];
-  if(plugin?.resolveOpenAiApiKey)return plugin.resolveOpenAiApiKey();
-  try {const data=JSON.parse(await app.vault.adapter.read(`${app.vault.configDir}/plugins/fjg-task-manager/data.json`));return typeof data.openAiApiKey==='string'?data.openAiApiKey:'';}catch{return '';}
-}
+export { resolveCaptureKey as captureKey } from "../capture-key";
 export class CaptureVoice {
   private session?: CaptureLiveSession;
   private closed=false;
